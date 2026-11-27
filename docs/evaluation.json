@@ -1,0 +1,288 @@
+{
+  "summary": "Fixed-slot test: digit accuracy 97.4%; exact sequence accuracy 92.6% across 2,000 sequences.",
+  "table": [
+    [
+      "Measure",
+      "Test result"
+    ],
+    [
+      "Active-digit accuracy",
+      "97.44%"
+    ],
+    [
+      "All-slot accuracy",
+      "98.46%"
+    ],
+    [
+      "Exact sequence accuracy",
+      "92.60%"
+    ]
+  ],
+  "figure": "/docs/assets/evaluation.png",
+  "environment": {
+    "python": "3.14.2",
+    "torch": "2.15.0",
+    "numpy": "2.4.2",
+    "device": "cpu",
+    "threads": 4
+  },
+  "source": {
+    "files": {
+      "train-images-idx3-ubyte.gz": {
+        "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz",
+        "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609"
+      },
+      "train-labels-idx1-ubyte.gz": {
+        "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz",
+        "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+      },
+      "t10k-images-idx3-ubyte.gz": {
+        "url": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz",
+        "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6"
+      },
+      "t10k-labels-idx1-ubyte.gz": {
+        "url": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz",
+        "sha256": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+      }
+    },
+    "cached_at_utc": "2026-11-27T22:00:37.196034+00:00"
+  },
+  "seed": 42,
+  "train_sequences": 12000,
+  "validation_sequences": 2000,
+  "test_sequences": 2000,
+  "epochs": 6,
+  "parameters": 78779,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.0646273527145387,
+      "validation": {
+        "digit_accuracy": 0.8670558798999166,
+        "all_slot_accuracy": 0.9203,
+        "exact_sequence_accuracy": 0.6685,
+        "by_length": {
+          "1": {
+            "count": 407,
+            "exact_accuracy": 0.8648648648648649
+          },
+          "2": {
+            "count": 403,
+            "exact_accuracy": 0.7468982630272953
+          },
+          "3": {
+            "count": 388,
+            "exact_accuracy": 0.6572164948453608
+          },
+          "4": {
+            "count": 392,
+            "exact_accuracy": 0.5867346938775511
+          },
+          "5": {
+            "count": 410,
+            "exact_accuracy": 0.4853658536585366
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.24492324912548066,
+      "validation": {
+        "digit_accuracy": 0.9239366138448707,
+        "all_slot_accuracy": 0.9544,
+        "exact_sequence_accuracy": 0.7935,
+        "by_length": {
+          "1": {
+            "count": 407,
+            "exact_accuracy": 0.9312039312039312
+          },
+          "2": {
+            "count": 403,
+            "exact_accuracy": 0.8535980148883374
+          },
+          "3": {
+            "count": 388,
+            "exact_accuracy": 0.7860824742268041
+          },
+          "4": {
+            "count": 392,
+            "exact_accuracy": 0.7525510204081632
+          },
+          "5": {
+            "count": 410,
+            "exact_accuracy": 0.6439024390243903
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.15446677466233572,
+      "validation": {
+        "digit_accuracy": 0.9421184320266889,
+        "all_slot_accuracy": 0.9653,
+        "exact_sequence_accuracy": 0.8395,
+        "by_length": {
+          "1": {
+            "count": 407,
+            "exact_accuracy": 0.9533169533169533
+          },
+          "2": {
+            "count": 403,
+            "exact_accuracy": 0.8858560794044665
+          },
+          "3": {
+            "count": 388,
+            "exact_accuracy": 0.8376288659793815
+          },
+          "4": {
+            "count": 392,
+            "exact_accuracy": 0.8010204081632653
+          },
+          "5": {
+            "count": 410,
+            "exact_accuracy": 0.7195121951219512
+          }
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 0.11700933331251144,
+      "validation": {
+        "digit_accuracy": 0.9566305254378649,
+        "all_slot_accuracy": 0.974,
+        "exact_sequence_accuracy": 0.877,
+        "by_length": {
+          "1": {
+            "count": 407,
+            "exact_accuracy": 0.9656019656019657
+          },
+          "2": {
+            "count": 403,
+            "exact_accuracy": 0.9255583126550868
+          },
+          "3": {
+            "count": 388,
+            "exact_accuracy": 0.8814432989690721
+          },
+          "4": {
+            "count": 392,
+            "exact_accuracy": 0.8392857142857143
+          },
+          "5": {
+            "count": 410,
+            "exact_accuracy": 0.7731707317073171
+          }
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0885423474907875,
+      "validation": {
+        "digit_accuracy": 0.9628023352793995,
+        "all_slot_accuracy": 0.9777,
+        "exact_sequence_accuracy": 0.894,
+        "by_length": {
+          "1": {
+            "count": 407,
+            "exact_accuracy": 0.9656019656019657
+          },
+          "2": {
+            "count": 403,
+            "exact_accuracy": 0.9454094292803971
+          },
+          "3": {
+            "count": 388,
+            "exact_accuracy": 0.8943298969072165
+          },
+          "4": {
+            "count": 392,
+            "exact_accuracy": 0.8392857142857143
+          },
+          "5": {
+            "count": 410,
+            "exact_accuracy": 0.824390243902439
+          }
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 0.07168338926633198,
+      "validation": {
+        "digit_accuracy": 0.9686405337781484,
+        "all_slot_accuracy": 0.9812,
+        "exact_sequence_accuracy": 0.9085,
+        "by_length": {
+          "1": {
+            "count": 407,
+            "exact_accuracy": 0.9680589680589681
+          },
+          "2": {
+            "count": 403,
+            "exact_accuracy": 0.9528535980148883
+          },
+          "3": {
+            "count": 388,
+            "exact_accuracy": 0.904639175257732
+          },
+          "4": {
+            "count": 392,
+            "exact_accuracy": 0.8775510204081632
+          },
+          "5": {
+            "count": 410,
+            "exact_accuracy": 0.8390243902439024
+          }
+        }
+      }
+    }
+  ],
+  "test": {
+    "digit_accuracy": 0.9743547044129892,
+    "all_slot_accuracy": 0.9846,
+    "exact_sequence_accuracy": 0.926,
+    "by_length": {
+      "1": {
+        "count": 426,
+        "exact_accuracy": 0.9671361502347418
+      },
+      "2": {
+        "count": 370,
+        "exact_accuracy": 0.9486486486486486
+      },
+      "3": {
+        "count": 389,
+        "exact_accuracy": 0.9305912596401028
+      },
+      "4": {
+        "count": 403,
+        "exact_accuracy": 0.8808933002481389
+      },
+      "5": {
+        "count": 412,
+        "exact_accuracy": 0.9029126213592233
+      }
+    }
+  },
+  "source_split": {
+    "train_pool": 50000,
+    "validation_pool": 10000,
+    "test_pool": 10000,
+    "training_ids_sha256": "5ad0e07c85cd9820cf0df709de35408a5854e4c380a3dbe235f165a32dc3f772",
+    "validation_ids_sha256": "c0d2647f131076b2a905942959769ece5d1ff9f0d165275792cc2bdee0c7c7ea",
+    "used_train_sources": 25807,
+    "used_validation_sources": 4519,
+    "used_test_sources": 4537,
+    "cross_split_train_image_overlap": 0
+  },
+  "elapsed_seconds": 68.3159532500431,
+  "limitations": [
+    "Synthetic fixed-width MNIST slots, not arbitrary real-world OCR.",
+    "Image-ID separation does not establish writer-independent or out-of-domain generalization.",
+    "Scores are from one deterministic seed and capped CPU training; no hyperparameter search or prospective claim."
+  ]
+}
