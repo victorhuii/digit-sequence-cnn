@@ -1,7 +1,7 @@
 # Digit Sequence CNN
 
 <!-- project-navigation:start -->
-[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md)
+[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md) · [Recorded demo](https://digit-sequence-cnn.pages.dev)
 <!-- project-navigation:end -->
 
 A small CPU-compatible convolutional model that recognizes one to five digits in fixed MNIST image slots, with source-isolated evaluation.
