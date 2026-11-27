@@ -24,9 +24,10 @@ After 6 capped CPU epochs, validation-selected checkpoint test performance on 2,
 - Length 4: 88.09% exact accuracy (403 samples).
 - Length 5: 90.29% exact accuracy (412 samples).
 
-## Resume wording
+## Resume bullets
 
-Built Digit Sequence CNN, a reproducible local project demonstrating a small cpu-compatible convolutional model that recognizes one to five digits in fixed mnist image slots, with source-isolated evaluation. Use the numerical results above only with their dataset/evaluation limits; do not imply professional or live deployment outcomes.
+- Trained a compact CPU convolutional digit/blank classifier with source-image-separated MNIST sequence construction and validation-selected checkpoints.
+- Measured 97.44% active-digit and 92.60% exact-sequence accuracy on 2,000 held-out fixed-slot synthetic sequences, with length-specific evaluation and explicit OCR limitations.
 
 ## Limits and attribution
 

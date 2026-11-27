@@ -58,3 +58,11 @@ CI checks numerical/input behavior and real local HTTP routes. Raw data and loca
 ## Actual generated test examples
 
 ![MNIST test strips with labels and predictions](docs/assets/examples.png)
+
+## Regenerate figures
+
+```sh
+python plot.py
+```
+
+Uses the recorded aggregate evaluation, without fetching data or retraining. Optional CNN example strips require the local training-produced fixture.
