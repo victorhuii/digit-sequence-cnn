@@ -1,56 +1,32 @@
 # Deployment
 
-## Current public demo
+[Open the working application](https://digit-sequence-cnn.pages.dev). New example selections and uploaded strips are evaluated by the full frozen CNN in the browser. This is no longer a recorded-only report.
 
-**Mode:** Recorded held-out prediction demo.
+## Cloudflare Pages
 
-Published to Cloudflare Pages. HTML, required assets, security headers and missing-API 404 behavior were verified.
+- Root: repository root.
+- Build: `python3 scripts/build_demo.py`.
+- Output: `site`.
+- Backend, database, API keys and training: none.
 
-[Open recorded demo](https://digit-sequence-cnn.pages.dev)
-
-The Pages package is a **recorded-results demo**, not the full interactive application. It displays existing evidence and engineering choices. It has no API, uploads, new inference, live scans, trading or saved user state. The original local application remains available through the README.
-
-## Cloudflare Pages settings
-
-| Setting | Value |
-| --- | --- |
-| Repository | `victorhuii/digit-sequence-cnn` |
-| Production branch | `main` |
-| Framework | None / custom |
-| Root directory | Repository root |
-| Build command | `python3 scripts/build_demo.py` |
-| Output directory | `site` |
-
-Connect this repository in Workers & Pages, select Pages and import the Git repository. The committed `wrangler.jsonc` records the output directory; no credentials or account IDs are committed. Cloudflare supplies the deployed URL after a successful build. Do not add a guessed `pages.dev` URL to the profile.
-
-For a direct upload after local checks:
+The numeric model, worker and ten existing composed examples are bundled. A visitor’s image stays on the device. The public model is about 315 KB of weights; no PyTorch installation or external inference service is loaded.
 
 ```sh
+npm ci --ignore-scripts
+npm test
 python3 scripts/build_demo.py
 python3 scripts/check_demo.py
-npx wrangler pages project create --force digit-sequence-cnn --production-branch main
-npx wrangler pages deploy --force site --project-name digit-sequence-cnn
+npx wrangler pages deploy --force site --project-name digit-sequence-cnn --branch main
 ```
 
-The `--force` option here selects the existing Pages command path when recent Wrangler versions default to Workers migration; it does not bypass application checks or overwrite a project. Run the project-create command only for a new Pages project. Use the actual returned deployment URL. Git-connected Pages builds automatically from subsequent pushes; direct uploads must be repeated after changes. The `demo package` workflow validates and uploads a download-only artifact; it does not deploy or store a Cloudflare token.
+Direct-upload sites must be published again after changes. GitHub CI validates and packages the app without Cloudflare secrets. `--force` selects Pages rather than Wrangler’s automatic Workers migration.
 
-## Full application hosting
+## Refreshing the model
 
-**Backend:** Python/PyTorch inference service for new strips; browser ONNX would be a separate port.
+Use `scripts/export_browser.py --runtime PATH` only with the trusted existing local checkpoint and demo artifacts. This development export uses PyTorch and NumPy; normal builds do not. It creates numeric weights/metadata and reference fixtures without retraining, selecting a new checkpoint or rerunning the held-out evaluation. Commit those artifacts together. Raw IDX downloads and `.pt` files are not published.
 
-**Storage/jobs:** Trusted local checkpoint and sample artifacts; no database required.
+## Checks and limits
 
-**Remaining public-service work:** The app is loopback-only and the checkpoint is ignored. Provision the frozen checkpoint privately, load it once, cap uploads/concurrency and use a production server. Do not retrain during build/startup.
+The browser core matches PyTorch strings and probabilities within 0.0000005 on 14 reference inputs. Tests exercise the actual worker initialization, model hash, prediction/errors, the real form, changed examples, and invalid/oversized image headers before decompression. Existing Python preprocessing and HTTP tests remain.
 
-Static Pages does not execute the existing Python HTTP server or native C++ binaries. Reusing the local server with a public bind address is not sufficient production hardening. Use a supervised/containerized service for those runtimes, keep any secrets server-side, and enforce application-specific input/work limits. A Workers port would be a separate implementation and validation effort, not an automatic setting.
-
-## Release checks
-
-- Build/check the exact output directory; deploy only that directory.
-- Preserve ownership, source credits and historical/synthetic labels.
-- Verify returned HTTPS URL, expected assets, security headers and actual user paths after publishing.
-- For API-backed demos, test health, a real data request, exact-origin CORS and visible network errors.
-- Keep model artifacts, databases, raw datasets, credentials and private uploads outside the public static bundle.
-- Browser visual/audio/device QA was unavailable in this session. Automated checks do not establish that testing.
-
-References: [Cloudflare static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), [build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/), [headers](https://developers.cloudflare.com/pages/configuration/headers/), [asset limits](https://developers.cloudflare.com/pages/platform/limits/).
+Use opaque, unrotated 140×28 white-on-black PNG/JPEG strips under 1 MB. The five fixed slots and uncalibrated softmax scores do not support general OCR. Actual browser/device visual QA is separate from the DOM/worker/numerical checks.

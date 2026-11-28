@@ -1,10 +1,14 @@
 # Digit Sequence CNN
 
 <!-- project-navigation:start -->
-[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md) · [Recorded demo](https://digit-sequence-cnn.pages.dev)
+[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md) · [Open app](https://digit-sequence-cnn.pages.dev)
 <!-- project-navigation:end -->
 
 A small CPU-compatible convolutional model that recognizes one to five digits in fixed MNIST image slots, with source-isolated evaluation.
+
+## Use online
+
+[Open the working CNN app](https://digit-sequence-cnn.pages.dev). Choose an example or upload an opaque 140×28 PNG/JPEG strip. The same frozen network runs in a browser worker; no Python installation, backend or paid API is needed. Arbitrary photos remain unsupported.
 
 ## Run locally
 

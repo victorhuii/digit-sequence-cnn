@@ -15,3 +15,7 @@ Digit Sequence CNN — implementation rationale and tradeoffs.
 Ownership: **Independent educational study**. Attribution and source notices remain in the [README](../README.md).
 
 See [architecture](ARCHITECTURE.md) and [portfolio notes](PORTFOLIO.md) for implementation details and existing evidence. This documentation update does not add a new benchmark or training run.
+
+## Browser execution
+
+A small worker-based JavaScript implementation avoids an inference server and a large runtime download. The exported weights are deliberately public numeric parameters; the trusted `.pt` checkpoint and raw IDX files stay local. Worker requests have IDs, errors and a deadline. PNG/JPEG dimensions are checked before decompression, and uploaded pixels stay on the device. The hosted upload contract explicitly requires opaque, unrotated strips.
